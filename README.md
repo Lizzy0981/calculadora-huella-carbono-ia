@@ -12,7 +12,7 @@
 
 Herramienta científica interactiva para calcular y analizar el **impacto ambiental completo** de modelos de inteligencia artificial en **5 módulos especializados**: entrenamiento, inferencia, ROI verde, dashboard de tendencias y planificador carbon-aware — cubriendo 5 dimensiones: carbono, energía, agua, residuos electrónicos y minerales críticos.
 
-Basada en la metodología científica original **Díaz Familia (2026)** con correlación estadística **R²=0.56** entre parámetros y emisiones CO₂. La **primera y única calculadora** capaz de estimar la huella de carbono de **cualquier modelo de IA** en entrenamiento e inferencia — incluso modelos que no existen aún.
+Basada en la metodología científica original **Díaz Familia (2026)** con correlación estadística **R²=0.56** entre parámetros y emisiones CO₂. Una calculadora capaz de estimar la huella de carbono de **cualquier modelo de IA** en entrenamiento e inferencia — incluso modelos que no existen aún (para estos, una estimación de orden de magnitud).
 
 ---
 
