@@ -1161,6 +1161,7 @@ body {
 .roi-kpi.b .roi-kpi-val { color:#4d96ff; }
 .roi-kpi.y .roi-kpi-val { color:#fbbf24; }
 .roi-kpi.p .roi-kpi-val { color:#a78bfa; }
+#tkBestYear,#tkBestCompany { font-size:1.15rem; overflow-wrap:anywhere; }
 .roi-kpi-lbl { font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.07em; line-height:1.4; }
 .roi-chart-wrap { height:260px; margin-bottom:20px; }
 .roi-breakdown { padding:18px 20px; background:rgba(255,255,255,.02); border-radius:12px; border:1px solid rgba(255,255,255,.06); margin-bottom:16px; }
@@ -1279,10 +1280,12 @@ button:focus-visible,[role="tab"]:focus-visible,[role="button"]:focus-visible,a:
       <a href="index.html" class="author-chip" data-i18n="header.paper-link">📄 Ver Paper Científico</a>
 
       <!-- LANGUAGE SWITCHER -->
+      <div class="lang-wrap" style="position:relative;display:inline-block">
       <div class="lang-btn" id="langBtn" onclick="toggleLangMenu()" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma: Español" data-lbl="Idioma" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLangMenu();}">
         <span class="globe" aria-hidden="true">🌐</span>
         <span id="langCurrentLabel">Español</span>
         <span style="font-size:10px;opacity:0.6" aria-hidden="true">▾</span>
+      </div>
         <div class="lang-dropdown" id="langDropdown">
           <div class="lang-option active" data-lang="es" onclick="setLang('es',event)"><span class="lang-flag">🇪🇸</span><span class="lang-name">Español</span></div>
           <div class="lang-option" data-lang="en" onclick="setLang('en',event)"><span class="lang-flag">🇺🇸</span><span class="lang-name">English</span></div>
@@ -2082,12 +2085,21 @@ function openApiModal(){
   setTimeout(()=>document.getElementById('emInput').focus(),100);
 }
 function closeEM(){ document.getElementById('emOverlay').classList.remove('open'); }
-function saveEMKey(){
+async function saveEMKey(){
   const val = document.getElementById('emInput').value.trim();
   if(!val||val.includes('●')){ toast(t('em.toast.invalidkey'),'error'); return; }
+  // Valida la clave ANTES de guardarla: solo se conserva si ElectricityMaps no responde 401/403.
+  let status = 0;
+  try{
+    const r = await Promise.race([
+      fetch('https://api.electricitymap.org/v3/carbon-intensity/latest?zone=DE',{headers:{'auth-token':val}}),
+      new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),6000))
+    ]);
+    status = r.status;
+  }catch(e){ status = 0; } // sin red: se guarda y la app usa caché / IEA 2025 como respaldo
+  if(status===401 || status===403){ toast(t('em.toast.invalidkey'),'error'); return; }
   EM_KEY = val; localStorage.setItem('em_api_key',val);
   closeEM(); updateEMBtn(true);
-  fetch('https://api.electricitymap.org/v3/carbon-intensity/latest?zone=DE',{headers:{'auth-token':val}}).then(function(r){ if(r.status===401){ EM_KEY=''; localStorage.removeItem('em_api_key'); updateEMBtn(false); toast(t('em.toast.invalidkey'),'error'); } }).catch(function(){});
   fetchLiveCarbon();
   toast(t('em.toast.connected'),'success',3000);
 }
@@ -3104,10 +3116,12 @@ function renderTrends(){
 
   const byYear={};
   data.forEach(m=>{ (byYear[m.year]=byYear[m.year]||[]).push(m.co2); });
+  /* Solo grupos con ≥3 modelos (un año o empresa con 1–2 modelos no es una muestra); el promedio es CO₂ absoluto, sin ajustar por tamaño del modelo (la base no incluye parámetros). */
   let bestYear='—',bestYearAvg=Infinity;
   Object.keys(byYear).forEach(y=>{
+    if(byYear[y].length<3) return;
     const a=byYear[y].reduce((s,v)=>s+v,0)/byYear[y].length;
-    if(a<bestYearAvg){bestYearAvg=a;bestYear=y;}
+    if(a<bestYearAvg){bestYearAvg=a;bestYear=y+' (n='+byYear[y].length+')';}
   });
   document.getElementById('tkBestYear').textContent=bestYear;
 
@@ -3115,8 +3129,9 @@ function renderTrends(){
   data.forEach(m=>{ (byCompany[m.company]=byCompany[m.company]||[]).push(m.co2); });
   let bestCo='—',bestCoAvg=Infinity;
   Object.keys(byCompany).forEach(c=>{
+    if(byCompany[c].length<3) return;
     const a=byCompany[c].reduce((s,v)=>s+v,0)/byCompany[c].length;
-    if(a<bestCoAvg){bestCoAvg=a;bestCo=c;}
+    if(a<bestCoAvg){bestCoAvg=a;bestCo=c+' (n='+byCompany[c].length+')';}
   });
   document.getElementById('tkBestCompany').textContent=bestCo;
 
@@ -3545,8 +3560,8 @@ const T = {
     'trends.kpi.title': 'Panorama General',
     'trends.kpi.models': 'Modelos analizados',
     'trends.kpi.avg': 'CO₂ promedio (kg)',
-    'trends.kpi.bestyear': 'Año más eficiente (prom.)',
-    'trends.kpi.bestcompany': 'Empresa más eficiente (prom.)',
+    'trends.kpi.bestyear': 'Año con menor CO₂ prom. (≥3 modelos, sin ajustar por tamaño)',
+    'trends.kpi.bestcompany': 'Empresa con menor CO₂ prom. (≥3 modelos, sin ajustar por tamaño)',
     'trends.filters.title': 'Filtros',
     'trends.filter.category': 'Categoría',
     'trends.filter.company': 'Empresa',
@@ -3787,8 +3802,8 @@ const T = {
     'trends.kpi.title': 'Overview',
     'trends.kpi.models': 'Models analyzed',
     'trends.kpi.avg': 'Average CO₂ (kg)',
-    'trends.kpi.bestyear': 'Most efficient year (avg.)',
-    'trends.kpi.bestcompany': 'Most efficient company (avg.)',
+    'trends.kpi.bestyear': 'Year with lowest avg. CO₂ (≥3 models, not size-adjusted)',
+    'trends.kpi.bestcompany': 'Company with lowest avg. CO₂ (≥3 models, not size-adjusted)',
     'trends.filters.title': 'Filters',
     'trends.filter.category': 'Category',
     'trends.filter.company': 'Company',
@@ -4028,8 +4043,8 @@ const T = {
     'trends.kpi.title': 'Vue d\'ensemble',
     'trends.kpi.models': 'Modèles analysés',
     'trends.kpi.avg': 'CO₂ moyen (kg)',
-    'trends.kpi.bestyear': 'Année la plus efficace (moy.)',
-    'trends.kpi.bestcompany': 'Entreprise la plus efficace (moy.)',
+    'trends.kpi.bestyear': 'Année au CO₂ moyen le plus bas (≥3 modèles, non ajusté à la taille)',
+    'trends.kpi.bestcompany': 'Entreprise au CO₂ moyen le plus bas (≥3 modèles, non ajusté à la taille)',
     'trends.filters.title': 'Filtres',
     'trends.filter.category': 'Catégorie',
     'trends.filter.company': 'Entreprise',
@@ -4269,8 +4284,8 @@ const T = {
     'trends.kpi.title': 'Panorama Geral',
     'trends.kpi.models': 'Modelos analisados',
     'trends.kpi.avg': 'CO₂ médio (kg)',
-    'trends.kpi.bestyear': 'Ano mais eficiente (méd.)',
-    'trends.kpi.bestcompany': 'Empresa mais eficiente (méd.)',
+    'trends.kpi.bestyear': 'Ano com menor CO₂ médio (≥3 modelos, sem ajuste por tamanho)',
+    'trends.kpi.bestcompany': 'Empresa com menor CO₂ médio (≥3 modelos, sem ajuste por tamanho)',
     'trends.filters.title': 'Filtros',
     'trends.filter.category': 'Categoria',
     'trends.filter.company': 'Empresa',
@@ -4510,8 +4525,8 @@ const T = {
     'trends.kpi.title': 'Общая картина',
     'trends.kpi.models': 'Проанализировано моделей',
     'trends.kpi.avg': 'Средний CO₂ (кг)',
-    'trends.kpi.bestyear': 'Самый эффективный год (сред.)',
-    'trends.kpi.bestcompany': 'Самая эффективная компания (сред.)',
+    'trends.kpi.bestyear': 'Год с наименьшим средним CO₂ (≥3 моделей, без поправки на размер)',
+    'trends.kpi.bestcompany': 'Компания с наименьшим средним CO₂ (≥3 моделей, без поправки на размер)',
     'trends.filters.title': 'Фильтры',
     'trends.filter.category': 'Категория',
     'trends.filter.company': 'Компания',
@@ -4749,8 +4764,8 @@ const T = {
     'trends.kpi.title': '总体概览',
     'trends.kpi.models': '已分析模型数',
     'trends.kpi.avg': '平均CO₂（千克）',
-    'trends.kpi.bestyear': '平均最高效年份',
-    'trends.kpi.bestcompany': '平均最高效公司',
+    'trends.kpi.bestyear': '平均 CO₂ 最低的年份（≥3 个模型，未按模型规模校正）',
+    'trends.kpi.bestcompany': '平均 CO₂ 最低的公司（≥3 个模型，未按模型规模校正）',
     'trends.filters.title': '筛选条件',
     'trends.filter.category': '类别',
     'trends.filter.company': '公司',
@@ -4988,8 +5003,8 @@ const T = {
     'trends.kpi.title': '全体概要',
     'trends.kpi.models': '分析済みモデル数',
     'trends.kpi.avg': '平均CO₂（kg）',
-    'trends.kpi.bestyear': '最も効率的な年（平均）',
-    'trends.kpi.bestcompany': '最も効率的な企業（平均）',
+    'trends.kpi.bestyear': '平均CO₂が最小の年（3モデル以上、規模補正なし）',
+    'trends.kpi.bestcompany': '平均CO₂が最小の企業（3モデル以上、規模補正なし）',
     'trends.filters.title': 'フィルター',
     'trends.filter.category': 'カテゴリー',
     'trends.filter.company': '企業',
@@ -5227,8 +5242,8 @@ const T = {
     'trends.kpi.title': '개요',
     'trends.kpi.models': '분석된 모델',
     'trends.kpi.avg': '평균 CO₂ (kg)',
-    'trends.kpi.bestyear': '가장 효율적인 연도 (평균)',
-    'trends.kpi.bestcompany': '가장 효율적인 기업 (평균)',
+    'trends.kpi.bestyear': '평균 CO₂가 가장 낮은 연도 (3개 이상 모델, 규모 미보정)',
+    'trends.kpi.bestcompany': '평균 CO₂가 가장 낮은 기업 (3개 이상 모델, 규모 미보정)',
     'trends.filters.title': '필터',
     'trends.filter.category': '카테고리',
     'trends.filter.company': '기업',
@@ -5466,8 +5481,8 @@ const T = {
     'trends.kpi.title': 'نظرة عامة',
     'trends.kpi.models': 'النماذج التي تم تحليلها',
     'trends.kpi.avg': 'متوسط ثاني أكسيد الكربون (كجم)',
-    'trends.kpi.bestyear': 'العام الأكثر كفاءة (بالمتوسط)',
-    'trends.kpi.bestcompany': 'الشركة الأكثر كفاءة (بالمتوسط)',
+    'trends.kpi.bestyear': 'السنة الأقل متوسط CO₂ (≥3 نماذج، دون تعديل بحجم النموذج)',
+    'trends.kpi.bestcompany': 'الشركة الأقل متوسط CO₂ (≥3 نماذج، دون تعديل بحجم النموذج)',
     'trends.filters.title': 'عوامل التصفية',
     'trends.filter.category': 'الفئة',
     'trends.filter.company': 'الشركة',
@@ -5705,8 +5720,8 @@ const T = {
     'trends.kpi.title': 'סקירה כללית',
     'trends.kpi.models': 'מודלים שנותחו',
     'trends.kpi.avg': 'ממוצע CO₂ (ק"ג)',
-    'trends.kpi.bestyear': 'השנה היעילה ביותר (ממוצע)',
-    'trends.kpi.bestcompany': 'החברה היעילה ביותר (ממוצע)',
+    'trends.kpi.bestyear': 'השנה עם ממוצע CO₂ הנמוך ביותר (≥3 מודלים, ללא התאמה לגודל)',
+    'trends.kpi.bestcompany': 'החברה עם ממוצע CO₂ הנמוך ביותר (≥3 מודלים, ללא התאמה לגודל)',
     'trends.filters.title': 'מסננים',
     'trends.filter.category': 'קטגוריה',
     'trends.filter.company': 'חברה',
@@ -5944,8 +5959,8 @@ const T = {
     'trends.kpi.title': 'Genel Bakış',
     'trends.kpi.models': 'Analiz edilen modeller',
     'trends.kpi.avg': 'Ortalama CO₂ (kg)',
-    'trends.kpi.bestyear': 'En verimli yıl (ort.)',
-    'trends.kpi.bestcompany': 'En verimli şirket (ort.)',
+    'trends.kpi.bestyear': 'Ortalama CO₂’si en düşük yıl (≥3 model, boyuta göre düzeltilmemiş)',
+    'trends.kpi.bestcompany': 'Ortalama CO₂’si en düşük şirket (≥3 model, boyuta göre düzeltilmemiş)',
     'trends.filters.title': 'Filtreler',
     'trends.filter.category': 'Kategori',
     'trends.filter.company': 'Şirket',
@@ -6211,8 +6226,8 @@ const T = {
     'trends.kpi.title': 'Übersicht',
     'trends.kpi.models': 'Analysierte Modelle',
     'trends.kpi.avg': 'Durchschnittliches CO₂ (kg)',
-    'trends.kpi.bestyear': 'Effizientestes Jahr (Durchschn.)',
-    'trends.kpi.bestcompany': 'Effizientestes Unternehmen (Durchschn.)',
+    'trends.kpi.bestyear': 'Jahr mit niedrigstem Ø-CO₂ (≥3 Modelle, nicht größenbereinigt)',
+    'trends.kpi.bestcompany': 'Unternehmen mit niedrigstem Ø-CO₂ (≥3 Modelle, nicht größenbereinigt)',
     'trends.filters.title': 'Filter',
     'trends.filter.category': 'Kategorie',
     'trends.filter.company': 'Unternehmen',
@@ -6478,8 +6493,8 @@ const T = {
     'trends.kpi.title': 'Panoramica',
     'trends.kpi.models': 'Modelli analizzati',
     'trends.kpi.avg': 'CO₂ medio (kg)',
-    'trends.kpi.bestyear': 'Anno più efficiente (media)',
-    'trends.kpi.bestcompany': 'Azienda più efficiente (media)',
+    'trends.kpi.bestyear': 'Anno con CO₂ medio più basso (≥3 modelli, non corretto per dimensione)',
+    'trends.kpi.bestcompany': 'Azienda con CO₂ medio più basso (≥3 modelli, non corretto per dimensione)',
     'trends.filters.title': 'Filtri',
     'trends.filter.category': 'Categoria',
     'trends.filter.company': 'Azienda',
@@ -6745,8 +6760,8 @@ const T = {
     'trends.kpi.title': 'Ikhtisar',
     'trends.kpi.models': 'Model dianalisis',
     'trends.kpi.avg': 'Rata-rata CO₂ (kg)',
-    'trends.kpi.bestyear': 'Tahun paling efisien (rata-rata)',
-    'trends.kpi.bestcompany': 'Perusahaan paling efisien (rata-rata)',
+    'trends.kpi.bestyear': 'Tahun dengan rata-rata CO₂ terendah (≥3 model, tanpa penyesuaian ukuran)',
+    'trends.kpi.bestcompany': 'Perusahaan dengan rata-rata CO₂ terendah (≥3 model, tanpa penyesuaian ukuran)',
     'trends.filters.title': 'Filter',
     'trends.filter.category': 'Kategori',
     'trends.filter.company': 'Perusahaan',
@@ -6862,7 +6877,7 @@ function applyLang(code){
 
   // Botón idioma
   document.getElementById('langCurrentLabel').textContent = L.name;
-  { const _lb=document.getElementById('langBtn'); if(_lb){ if(!_lb.dataset.lbl) _lb.dataset.lbl=_lb.getAttribute('aria-label')||'Idioma'; _lb.setAttribute('aria-label', _lb.dataset.lbl+': '+L.name); } }
+
   document.querySelectorAll('.lang-option').forEach(el => el.classList.toggle('active', el.dataset.lang === code));
   document.getElementById('langDropdown').classList.remove('open');
 
@@ -6929,7 +6944,7 @@ function syncAriaLabels(){
   });
 }
 /* idioma del botón, enlace de salto y aria-expanded sincronizado con cualquier forma de abrir/cerrar el menú */
-(function(){ const _s=syncAriaLabels; syncAriaLabels=function(){ _s(); const lb=document.getElementById('langBtn'); if(lb) lb.setAttribute('aria-label', t('a11y.lang')); const sk=document.querySelector('.skip-link'); if(sk) sk.textContent=t('a11y.skip'); }; })();
+(function(){ const _s=syncAriaLabels; syncAriaLabels=function(){ _s(); const lb=document.getElementById('langBtn'); if(lb){ const _cl=document.getElementById('langCurrentLabel'); lb.setAttribute('aria-label', t('a11y.lang')+(_cl?': '+_cl.textContent.trim():'')); } const sk=document.querySelector('.skip-link'); if(sk) sk.textContent=t('a11y.skip'); }; })();
 (function(){ const dd=document.getElementById('langDropdown'), b=document.getElementById('langBtn'); if(!dd||!b||!window.MutationObserver) return; new MutationObserver(function(){ b.setAttribute('aria-expanded', String(dd.classList.contains('open'))); }).observe(dd,{attributes:true,attributeFilter:['class']}); })();
 syncAriaLabels();
 /* ── ROI: nota con el método usado (medido vs aproximado) ── */

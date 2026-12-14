@@ -401,15 +401,19 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 
 ## 📊 Métricas de Performance
 
-### ⚡ **Lighthouse Score** *(valores históricos, pendientes de re-medición: no se han medido todavía en esta versión)*
+### ⚡ **Lighthouse Score** *(medido con Lighthouse en Chrome headless, v1.3.5)*
 ```
-🎯 Performance:      97/100   // Sin framework overhead
-♿ Accessibility:    95/100   // roles ARIA, etiquetas, skip-link y teclado añadidos en v1.3.2; auditoría formal pendiente
-🔍 SEO:              93/100   // Meta tags optimizados
-💡 Best Practices:   98/100   // HTML5 semántico moderno
-📱 PWA:              91/100   // Service Worker + manifest PWA
-🌐 i18n:             100%     // 14 idiomas · 274/274 claves por idioma
+📱 Móvil con limitación simulada de red/CPU (la más exigente):
+🎯 Performance:      74/100   // FCP 4.4 s; el cuello de botella es Chart.js + fuentes de CDN
+♿ Accessibility:    100/100
+💡 Best Practices:   96/100   // único aviso: errores de consola por fuentes bloqueadas en el entorno de prueba
+🔍 SEO:              100/100
+
+🖥️ Sin limitación de red (red local):
+🎯 Performance:      100/100  // FCP 0.6 s · TBT 10 ms · CLS 0
+🌐 i18n:             100%     // 14 idiomas · 275/275 claves por idioma
 ```
+> Medición en un entorno aislado (localhost, sin acceso a Google Fonts). Los valores en un dispositivo real dependen de la red; se recomienda repetirla en producción desde DevTools → Lighthouse.
 
 ### 📈 **Métricas Técnicas**
 ```
@@ -461,6 +465,9 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 - 🎨 Contraste del texto atenuado subido a WCAG AA (≈5.5:1) y región `main` semántica
 
 ### ✅ **Completado — v1.3.5 · Diciembre 2026** *(revisión funcional en Chrome)*
+- 📈 Tendencias: «Año» y «Empresa con menor CO₂ promedio» ahora exigen al menos 3 modelos, muestran el tamaño de muestra (n) y su etiqueta aclara que el promedio **no se ajusta por tamaño de modelo**
+- 🔑 ElectricityMaps: la clave se valida **antes** de guardarse (una clave rechazada con 401 ya no se almacena ni muestra «conectado»); sin red o con límite 429 se guarda y la app usa caché / IEA 2025. Probado con respuestas simuladas (éxito, 401, 429, sin red), no con una clave real; la clave solo se envía a api.electricitymap.org y el service worker no la cachea
+- ♿ Botón de idioma: su nombre accesible ahora incluye el idioma visible y el menú queda fuera del botón (axe y Lighthouse sin avisos)
 - 🐛 Entrenamiento: si se escribe a mano el nombre exacto de un modelo de la base (p. ej. «GPT-4») y se pulsa Calcular, ya se rellenan sus datos en vez de mostrar «completa todos los campos»
 - 🔬 Inferencia: valores contrastados con la Tabla 4 de Jegham et al. (2025). Se corrigieron GPT-4, LLaMA, Claude y DeepSeek (antes eran estimaciones por debajo de lo medido); se quitaron los datos de imagen y video atribuidos por error a GPT-4o/Sora (el paper solo cubre texto) y se citan como referencia de MIT Technology Review (2025)
 - 💰 ROI Verde: el ejemplo por defecto pasa a GPT-4 → Claude 3.5 Sonnet (ambos medidos); si el modelo «eficiente» no ahorra energía, se avisa en lugar de mostrar ahorros negativos
