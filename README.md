@@ -60,7 +60,7 @@ Basada en la metodología científica original **Díaz Familia (2026)** con corr
 - 🔄 **Navegación instantánea** — cambio de pestaña sin recargar, scroll automático al inicio
 
 ### ⚡ **Calculadora de Inferencia — Datos Científicos Reales**
-- 🔬 **Base de datos verificada** con mediciones reales de Jegham et al. (arXiv:2505.09598, 2025)
+- 🔬 **Mediciones de LLMs verificadas** contra la Tabla 4 de Jegham et al. (arXiv:2505.09598, 2025); los modelos sin medición publicada se marcan como «Estimación aproximada»
 - 💬 **4 tipos de consulta** — Texto corto, Texto largo, Imagen, Video
 - 📊 **6 métricas simultáneas** — gCO₂/consulta, Wh/consulta, ml agua, día, mes y año
 - 📉 **Barra de escala comparativa** vs Google Search (0.3 Wh de referencia)
@@ -150,12 +150,21 @@ Agua (L)  = Energía (kWh) × 1.8 L/kWh    [Li et al. UC Riverside, 2023]
 CO₂_consulta (g) = Energía (Wh) × Factor_Carbono (kg CO₂/kWh)
 Agua_consulta    = Energía (Wh) × WUE (L/kWh)  [ml]
 
-Energía medida por tipo (Wh/consulta):
-  GPT-4o texto corto:    0.42 Wh  [verificado Jegham et al. 2025]
-  LLaMA 3.1 8B texto:    0.032 Wh [verificado Jegham et al. 2025]
-  LLaMA 3.1 405B texto:  1.86 Wh  [verificado Jegham et al. 2025]
-  Stable Diffusion XL:   0.63 Wh  [verificado Jegham et al. 2025]
-  Video 5 segundos:      944 Wh   [MIT Technology Review, 2025 — estimación de un modelo de video abierto]
+Energía medida por consulta (Wh) — Jegham et al. 2025, Tabla 4 (corta = 100 tokens de entrada / 300 de salida; larga = 10k / 1.5k):
+  GPT-4o            corta 0.42   larga 2.88
+  GPT-4             corta 1.80   (el paper no evaluó prompts largos)
+  GPT-4o mini       corta 0.58   larga 3.10
+  o1                corta 2.27   larga 6.18
+  Claude 3.5 Sonnet corta 0.97   larga 7.77
+  Claude 3.5 Haiku  corta 0.98   larga 8.01
+  LLaMA 3 8B        corta 0.108  (sin prompt largo)
+  LLaMA 3 70B       corta 0.86   (sin prompt largo)
+  LLaMA 3.1 405B    corta 2.23   larga 25.20
+  DeepSeek-R1 / V3  corta 2.35 / 0.74   larga 7.41 / 3.70   (alojados en Azure; en el host de DeepSeek: 19.25 / 2.78 Wh)
+
+Referencias de otras fuentes (MIT Technology Review, 2025 — modelos abiertos, no los comerciales de la tabla):
+  Imagen (Stable Diffusion 3 Medium): 0.63 Wh   |   Video de 5 s (modelo abierto): 944 Wh
+Sin medición publicada (valores aproximados, no citar como datos): Claude 3 Opus, Gemini, Mistral 7B
   Google Search:         0.30 Wh  [referencia de comparación]
 ```
 
@@ -239,7 +248,7 @@ Ajuste Instruct = 1.15   (RLHF / instruction-tuned)
 ### ⚡ **Inferencia — Jegham et al. (arXiv:2505.09598, 2025)**
 ```
 💬 GPT-4o (texto corto):    0.42 Wh/consulta = 1.4× una búsqueda Google
-🖼️ Stable Diffusion XL:     0.63 Wh/imagen = 2.1× una búsqueda Google
+🖼️ Stable Diffusion 3 Medium (MIT Technology Review, 2025): 0.63 Wh/imagen = 2.1× una búsqueda Google
 🎬 Video 5 segundos (modelo de video abierto · MIT Technology Review, 2025): 944 Wh = 3,147× una búsqueda Google
 🌍 700M consultas/día GPT:  Equivale a 35,000 hogares de EE.UU. / año
 💧 100 palabras de prompt:  ~519 ml de agua evaporada (1 botella)
@@ -392,7 +401,7 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 
 ## 📊 Métricas de Performance
 
-### ⚡ **Lighthouse Score** *(valores históricos, pendientes de re-medición)*
+### ⚡ **Lighthouse Score** *(valores históricos, pendientes de re-medición: no se han medido todavía en esta versión)*
 ```
 🎯 Performance:      97/100   // Sin framework overhead
 ♿ Accessibility:    95/100   // roles ARIA, etiquetas, skip-link y teclado añadidos en v1.3.2; auditoría formal pendiente
@@ -450,6 +459,14 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 - ♿ Accesibilidad (v1.3.2): roles ARIA en pestañas con navegación por flechas, etiquetas accesibles en todos los campos (siguen al idioma), enlace «Saltar al contenido», foco visible, botón de idioma operable con teclado y avisos en regiones `aria-live`
 - 💰 ROI Verde: usa los Wh medidos por consulta de la pestaña Inferencia cuando ambos modelos los tienen (si no, aproximación desde el entrenamiento) y muestra qué método se usó; el % de reducción sigue el mismo método
 - 🎨 Contraste del texto atenuado subido a WCAG AA (≈5.5:1) y región `main` semántica
+
+### ✅ **Completado — v1.3.5 · Diciembre 2026** *(revisión funcional en Chrome)*
+- 🐛 Entrenamiento: si se escribe a mano el nombre exacto de un modelo de la base (p. ej. «GPT-4») y se pulsa Calcular, ya se rellenan sus datos en vez de mostrar «completa todos los campos»
+- 🔬 Inferencia: valores contrastados con la Tabla 4 de Jegham et al. (2025). Se corrigieron GPT-4, LLaMA, Claude y DeepSeek (antes eran estimaciones por debajo de lo medido); se quitaron los datos de imagen y video atribuidos por error a GPT-4o/Sora (el paper solo cubre texto) y se citan como referencia de MIT Technology Review (2025)
+- 💰 ROI Verde: el ejemplo por defecto pasa a GPT-4 → Claude 3.5 Sonnet (ambos medidos); si el modelo «eficiente» no ahorra energía, se avisa en lugar de mostrar ahorros negativos
+- 📱 Móvil: el campo «Factor carbono» de Inferencia ya no desborda la pantalla de 375 px
+- ♿ Contraste (WCAG AA) en pestañas, notas metodológicas y etiquetas; el planificador ya no muestra resultados antiguos con 0 kWh
+- 🌍 Nuevo mensaje traducido (aviso sin ahorro) en los 14 idiomas — pendiente de revisión por hablantes nativos
 - 🏷️ DeepSeek-V3: la fuente de su dato de inferencia pasa a «estimación proporcional» (antes decía «verificado»)
 - 🌍 i18n: enlace «Saltar al contenido», mensaje de validación, nota del método de ROI y etiquetas accesibles traducidos a los 14 idiomas (272 claves por idioma; traducciones nuevas pendientes de revisión por hablantes nativos); `aria-expanded` del menú de idioma sincronizado al elegir un idioma o hacer clic fuera
 

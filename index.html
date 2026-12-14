@@ -1090,7 +1090,7 @@ body {
   padding:8px 18px; border-radius:32px;
   font-family:var(--font-display); font-size:12px; font-weight:700;
   cursor:pointer; border:none; background:transparent;
-  color:rgba(255,255,255,.42); transition:all .3s cubic-bezier(.175,.885,.32,1.275);
+  color:rgba(255,255,255,.60); transition:all .3s cubic-bezier(.175,.885,.32,1.275);
   white-space:nowrap; letter-spacing:.02em;
 }
 .tab-btn:hover { color:rgba(255,255,255,.75); }
@@ -1173,14 +1173,14 @@ body {
 .roi-brow-val.neg { color:#f87171; }
 .roi-equiv { padding:14px 18px; background:rgba(167,139,250,.05); border:1px solid rgba(167,139,250,.13); border-radius:10px; font-size:12px; color:var(--text-secondary); line-height:1.8; }
 .roi-equiv strong { color:#a78bfa; }
-.roi-method { margin-top:14px; font-family:var(--font-mono); font-size:9px; color:rgba(255,255,255,.18); text-align:center; line-height:1.8; }
+.roi-method { margin-top:14px; font-family:var(--font-mono); font-size:9px; color:rgba(255,255,255,.55); text-align:center; line-height:1.8; }
 
 /* ── Trends & Scheduler modules ── */
 .sched-tips { list-style:none; padding:0; margin:0 0 16px; display:flex; flex-direction:column; gap:10px; }
 .sched-tips li { padding:12px 16px; background:rgba(6,192,224,.05); border:1px solid rgba(6,192,224,.15); border-radius:10px; font-size:12.5px; color:var(--text-secondary); line-height:1.6; }
 .sched-region-badge { display:inline-flex; align-items:center; gap:5px; font-family:var(--font-mono); font-size:9px; font-weight:700; padding:2px 7px; border-radius:6px; }
 .sched-region-badge.live { background:rgba(0,232,122,.15); color:var(--green-400); }
-.sched-region-badge.iea { background:rgba(255,255,255,.06); color:var(--text-muted); }
+.sched-region-badge.iea { background:rgba(255,255,255,.06); color:rgba(255,255,255,.72); }
 
 /* ══════════════════════════════════════════════
    DESIGN IMPROVEMENTS
@@ -1215,6 +1215,9 @@ body {
 .tab-nav{max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tab-nav::-webkit-scrollbar{display:none}
 .tab-btn{flex:0 0 auto;white-space:nowrap}
+.form-group{min-width:0}
+.qt-btn small{opacity:.85 !important}
+.form-input,.form-select{min-width:0;max-width:100%}
 @media (max-width:640px){
   .tab-nav{justify-content:flex-start}
   .tab-btn{min-height:44px;padding:10px 16px}
@@ -1276,10 +1279,10 @@ button:focus-visible,[role="tab"]:focus-visible,[role="button"]:focus-visible,a:
       <a href="index.html" class="author-chip" data-i18n="header.paper-link">📄 Ver Paper Científico</a>
 
       <!-- LANGUAGE SWITCHER -->
-      <div class="lang-btn" id="langBtn" onclick="toggleLangMenu()" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLangMenu();}">
-        <span class="globe">🌐</span>
+      <div class="lang-btn" id="langBtn" onclick="toggleLangMenu()" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma: Español" data-lbl="Idioma" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLangMenu();}">
+        <span class="globe" aria-hidden="true">🌐</span>
         <span id="langCurrentLabel">Español</span>
-        <span style="font-size:10px;opacity:0.6">▾</span>
+        <span style="font-size:10px;opacity:0.6" aria-hidden="true">▾</span>
         <div class="lang-dropdown" id="langDropdown">
           <div class="lang-option active" data-lang="es" onclick="setLang('es',event)"><span class="lang-flag">🇪🇸</span><span class="lang-name">Español</span></div>
           <div class="lang-option" data-lang="en" onclick="setLang('en',event)"><span class="lang-flag">🇺🇸</span><span class="lang-name">English</span></div>
@@ -1603,8 +1606,8 @@ button:focus-visible,[role="tab"]:focus-visible,[role="button"]:focus-visible,a:
           <optgroup label="OpenAI"><option value="gpt4o">GPT-4o</option><option value="gpt4">GPT-4</option><option value="gpt4omini">GPT-4o mini</option><option value="o1">o1</option></optgroup>
           <optgroup label="Anthropic"><option value="claude35s">Claude 3.5 Sonnet</option><option value="claudehaiku">Claude 3.5 Haiku</option><option value="claudeopus">Claude 3 Opus</option></optgroup>
           <optgroup label="Google"><option value="geminiultra">Gemini Ultra</option><option value="geminipro">Gemini Pro</option><option value="gemini2f">Gemini 2.0 Flash</option></optgroup>
-          <optgroup label="Meta"><option value="llama3_405b">LLaMA 3.1 405B</option><option value="llama3_70b">LLaMA 3 70B</option><option value="llama3_8b">LLaMA 3.1 8B ⭐</option></optgroup>
-          <optgroup label="Imágenes/Video"><option value="dalle3">DALL-E 3</option><option value="sdxl">Stable Diffusion XL</option><option value="sora">Sora</option></optgroup>
+          <optgroup label="Meta"><option value="llama3_405b">LLaMA 3.1 405B</option><option value="llama3_70b">LLaMA 3 70B</option><option value="llama3_8b">LLaMA 3 8B ⭐</option></optgroup>
+          <optgroup label="Imágenes/Video"><option value="dalle3">DALL-E 3</option><option value="sdxl">Stable Diffusion 3 Medium</option><option value="sora">Sora</option></optgroup>
           <optgroup label="Otros"><option value="mistral7b">Mistral 7B ⭐</option><option value="dseekr1">DeepSeek-R1</option><option value="dseekv3">DeepSeek-V3</option></optgroup>
           <option value="__custom__" data-i18n-opt="infer.model.custom">✏️ Escribir otro modelo…</option>
         </select>
@@ -1677,7 +1680,7 @@ button:focus-visible,[role="tab"]:focus-visible,[role="button"]:focus-visible,a:
           <select class="form-select" id="roiB" onchange="onRoiModelChange(this,'B')">
             <option value="dseekr1">DeepSeek-R1 — 72,800 kg CO₂</option>
             <option value="dseekv3">DeepSeek-V3 ✓ — 54,600 kg CO₂</option>
-            <option value="claude35s">Claude 3.5 Sonnet — 18,200 kg CO₂</option>
+            <option value="claude35s" selected>Claude 3.5 Sonnet — 18,200 kg CO₂</option>
             <option value="mistral7b">Mistral 7B — 3,185 kg CO₂</option>
             <option value="llama3_8b">LLaMA 3.1 8B — 1,820 kg CO₂</option>
             <option value="phi4">Phi-4 — 7,280 kg CO₂</option>
@@ -2238,25 +2241,27 @@ function showFloatBar(modelName){
 
 /* ── Inference Calculator ── */
 const INFER = {
-  gpt4o:      {ts:0.42,tl:2.10,img:1.20,vid:944, wue:1.8,src:'Jegham et al. 2025'},
-  gpt4:       {ts:0.50,tl:2.50,img:null,vid:null, wue:1.8,src:'Jegham et al. 2025 estimate'},
-  gpt4omini:  {ts:0.08,tl:0.40,img:null,vid:null, wue:1.8,src:'Proportional estimate'},
-  o1:         {ts:0.65,tl:3.20,img:null,vid:null, wue:1.8,src:'Chain-of-thought estimate'},
-  claude35s:  {ts:0.06,tl:0.30,img:null,vid:null, wue:1.6,src:'Proportional estimate'},
-  claudehaiku:{ts:0.02,tl:0.10,img:null,vid:null, wue:1.6,src:'Proportional estimate'},
-  claudeopus: {ts:0.28,tl:1.40,img:null,vid:null, wue:1.6,src:'Proportional estimate'},
-  geminiultra:{ts:0.35,tl:1.75,img:null,vid:null, wue:1.4,src:'Proportional estimate'},
-  geminipro:  {ts:0.15,tl:0.75,img:null,vid:null, wue:1.4,src:'Proportional estimate'},
-  gemini2f:   {ts:0.05,tl:0.25,img:null,vid:null, wue:1.4,src:'Proportional estimate'},
-  llama3_405b:{ts:1.86,tl:9.30,img:null,vid:null, wue:1.9,src:'Jegham et al. 2025'},
-  llama3_70b: {ts:0.30,tl:1.50,img:null,vid:null, wue:1.9,src:'Proportional estimate'},
-  llama3_8b:  {ts:0.032,tl:0.16,img:null,vid:null,wue:1.9,src:'Jegham et al. 2025'},
-  dalle3:     {ts:null,tl:null,img:1.50,vid:null, wue:1.8,src:'Proportional estimate'},
-  sdxl:       {ts:null,tl:null,img:0.63,vid:null, wue:1.9,src:'Jegham et al. 2025'},
-  sora:       {ts:null,tl:null,img:null,vid:944,  wue:1.8,src:'Jegham et al. 2025'},
-  mistral7b:  {ts:0.018,tl:0.09,img:null,vid:null,wue:1.9,src:'Proportional estimate'},
-  dseekr1:    {ts:0.08,tl:0.40,img:null,vid:null, wue:2.0,src:'Proportional estimate'},
-  dseekv3:    {ts:0.04,tl:0.20,img:null,vid:null, wue:2.0,src:'Proportional estimate'},
+  /* Valores medidos: Jegham et al. (2025), arXiv:2505.09598, Tabla 4 (Wh por consulta; corta = 100 tokens entrada/300 salida; larga = 10k/1.5k).
+     tl:null donde el paper no evaluó prompts largos (límite de contexto). Sin dato publicado → 'Estimación aproximada (sin medición publicada)'. */
+  gpt4o:      {ts:0.42,tl:2.88,img:null,vid:null, wue:1.8,src:'Jegham et al. 2025'},
+  gpt4:       {ts:1.80,tl:null,img:null,vid:null, wue:1.8,src:'Jegham et al. 2025'},
+  gpt4omini:  {ts:0.58,tl:3.10,img:null,vid:null, wue:1.8,src:'Jegham et al. 2025'},
+  o1:         {ts:2.27,tl:6.18,img:null,vid:null, wue:1.8,src:'Jegham et al. 2025'},
+  claude35s:  {ts:0.97,tl:7.77,img:null,vid:null, wue:1.6,src:'Jegham et al. 2025'},
+  claudehaiku:{ts:0.98,tl:8.01,img:null,vid:null, wue:1.6,src:'Jegham et al. 2025'},
+  claudeopus: {ts:0.28,tl:1.40,img:null,vid:null, wue:1.6,src:'Estimación aproximada (sin medición publicada)'},
+  geminiultra:{ts:0.35,tl:1.75,img:null,vid:null, wue:1.4,src:'Estimación aproximada (sin medición publicada)'},
+  geminipro:  {ts:0.15,tl:0.75,img:null,vid:null, wue:1.4,src:'Estimación aproximada (sin medición publicada)'},
+  gemini2f:   {ts:0.05,tl:0.25,img:null,vid:null, wue:1.4,src:'Estimación aproximada (sin medición publicada)'},
+  llama3_405b:{ts:2.23,tl:25.20,img:null,vid:null,wue:1.9,src:'Jegham et al. 2025'},
+  llama3_70b: {ts:0.86,tl:null,img:null,vid:null, wue:1.9,src:'Jegham et al. 2025'},
+  llama3_8b:  {ts:0.108,tl:null,img:null,vid:null,wue:1.9,src:'Jegham et al. 2025'},
+  dalle3:     {ts:null,tl:null,img:1.22,vid:null, wue:1.8,src:'Referencia: modelo de imagen abierto (MIT Technology Review, 2025)'},
+  sdxl:       {ts:null,tl:null,img:0.63,vid:null, wue:1.9,src:'MIT Technology Review 2025 (Stable Diffusion 3 Medium)'},
+  sora:       {ts:null,tl:null,img:null,vid:944,  wue:1.8,src:'Referencia: modelo de video abierto, 5 s (MIT Technology Review, 2025)'},
+  mistral7b:  {ts:0.018,tl:0.09,img:null,vid:null,wue:1.9,src:'Estimación aproximada (sin medición publicada)'},
+  dseekr1:    {ts:2.35,tl:7.41,img:null,vid:null, wue:2.0,src:'Jegham et al. 2025 (alojado en Azure)'},
+  dseekv3:    {ts:0.74,tl:3.70,img:null,vid:null, wue:2.0,src:'Jegham et al. 2025 (alojado en Azure)'},
 };
 let _qType='text_short';
 const _QT_KEY={text_short:'ts',text_long:'tl',image:'img',video:'vid'};
@@ -2465,6 +2470,7 @@ function calcROI(){
   const useInfer=(_mA!==null&&_mB!==null); window.__roiUseInfer=useInfer;
   const kwhQA=useInfer?_mA:A.e/(2000*1e6), kwhQB=useInfer?_mB:B.e/(2000*1e6);
   const kwhY=(kwhQA-kwhQB)*qd*365;
+  if(!(kwhY>0)){ const _rr=document.getElementById('roiResults'); if(_rr) _rr.classList.remove('show'); ['btnROIPdf','btnROIShare'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';}); toast(t('roi.toast.nosavings'),'error'); return; }
   const co2Y=kwhY*cf/1000, usdY=kwhY*kc, usdT=usdY*yrs;
   const pct=(useInfer?((kwhQA-kwhQB)/kwhQA*100):((A.co2-B.co2)/A.co2*100)).toFixed(1);
   const fmt=(n,d=1)=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1000?(n/1000).toFixed(1)+'K':n.toFixed(d);
@@ -2771,6 +2777,10 @@ function calculate(){
   const knownModel = MODELS_DB.find(m=>m.name.toLowerCase()===modelName.toLowerCase());
   const fieldsIncomplete = !document.getElementById('fGpuCount').value || !document.getElementById('fHours').value ||
     !document.getElementById('fPue').value || !document.getElementById('fLocation').value || !document.getElementById('fGpuType').value;
+  if(knownModel && fieldsIncomplete){
+    // Nombre exacto de la base escrito a mano (sin elegir de la lista): se completa con sus datos
+    applyModel(knownModel);
+  }
   if(!knownModel && fieldsIncomplete){
     const est = applySmartEstimateModel(modelName);
     showEstBanner();
@@ -3285,7 +3295,8 @@ function calcSchedulerSavings(){
   const curCC=document.getElementById('schedCurrentRegion').value;
   const kwh=parseFloat(document.getElementById('schedKwh').value)||0;
   const cur=REGION_FACTORS.find(r=>r.cc===curCC);
-  if(!cur||kwh<=0) return;
+  if(!cur||kwh<=0){ const _r=document.getElementById('schedResults'); if(_r) _r.style.display='none'; const _i=document.getElementById('schedKwh'); if(_i){ _i.setAttribute('aria-invalid','true'); _i.focus(); } return; }
+  { const _i=document.getElementById('schedKwh'); if(_i) _i.removeAttribute('aria-invalid'); }
   const curFactor=_schedLiveData[curCC]??cur.factor;
   const greenest=[...REGION_FACTORS].sort((a,b)=>(_schedLiveData[a.cc]??a.factor)-(_schedLiveData[b.cc]??b.factor))[0];
   const greenFactor=_schedLiveData[greenest.cc]??greenest.factor;
@@ -3425,6 +3436,7 @@ const T = {
     'roi.brow.years.word': 'años',
     'roi.method': 'Metodología: Díaz Familia (2026) R²=0.89 · Datos inferencia: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ Selecciona modelos válidos',
+    'roi.toast.nosavings': '⚠️ El modelo eficiente no consume menos energía por consulta que el actual: no hay ahorro que calcular',
     'roi.equiv.template': '🌿 Ahorrar <strong>{co2} ton CO₂/año</strong> ≡ 🌳 plantar <strong>{trees} árboles</strong> · ✈️ evitar <strong>{flights} vuelos</strong> transatlánticos.',
     'roi.chart.label.training': 'Emisiones entrenamiento (t CO₂)',
     'roi.chart.label.savings': 'Ahorro acumulado (USD)',
@@ -3688,6 +3700,7 @@ const T = {
     'roi.brow.years.word': 'years',
     'roi.method': 'Methodology: Díaz Familia (2026) R²=0.89 · Inference data: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ Select valid models',
+    'roi.toast.nosavings': '⚠️ The efficient model does not use less energy per query than the current one: there are no savings to calculate',
     'roi.equiv.template': '🌿 Saving <strong>{co2} ton CO₂/year</strong> ≡ 🌳 planting <strong>{trees} trees</strong> · ✈️ avoiding <strong>{flights} transatlantic flights</strong>.',
     'roi.chart.label.training': 'Training emissions (t CO₂)',
     'roi.chart.label.savings': 'Cumulative savings (USD)',
@@ -3929,6 +3942,7 @@ const T = {
     'roi.brow.years.word': 'ans',
     'roi.method': 'Méthodologie : Díaz Familia (2026) R²=0.89 · Données inférence : Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ Sélectionnez des modèles valides',
+    'roi.toast.nosavings': '⚠️ Le modèle efficient ne consomme pas moins d’énergie par requête que l’actuel : aucune économie à calculer',
     'roi.equiv.template': '🌿 Économiser <strong>{co2} t CO₂/an</strong> ≡ 🌳 planter <strong>{trees} arbres</strong> · ✈️ éviter <strong>{flights} vols</strong> transatlantiques.',
     'roi.chart.label.training': 'Émissions entraînement (t CO₂)',
     'roi.chart.label.savings': 'Économies cumulées (USD)',
@@ -4169,6 +4183,7 @@ const T = {
     'roi.brow.years.word': 'anos',
     'roi.method': 'Metodologia: Díaz Familia (2026) R²=0.89 · Dados de inferência: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ Selecione modelos válidos',
+    'roi.toast.nosavings': '⚠️ O modelo eficiente não consome menos energia por consulta do que o atual: não há economia a calcular',
     'roi.equiv.template': '🌿 Poupar <strong>{co2} ton CO₂/ano</strong> ≡ 🌳 plantar <strong>{trees} árvores</strong> · ✈️ evitar <strong>{flights} voos</strong> transatlânticos.',
     'roi.chart.label.training': 'Emissões treinamento (t CO₂)',
     'roi.chart.label.savings': 'Economia acumulada (USD)',
@@ -4409,6 +4424,7 @@ const T = {
     'roi.brow.years.word': 'лет',
     'roi.method': 'Методология: Díaz Familia (2026) R²=0.89 · Данные инференса: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ Выберите корректные модели',
+    'roi.toast.nosavings': '⚠️ Эффективная модель не потребляет меньше энергии на запрос, чем текущая: экономии для расчёта нет',
     'roi.equiv.template': '🌿 Экономия <strong>{co2} т CO₂/год</strong> ≡ 🌳 посадке <strong>{trees} деревьев</strong> · ✈️ избежанию <strong>{flights} трансатлантических рейсов</strong>.',
     'roi.chart.label.training': 'Выбросы при обучении (т CO₂)',
     'roi.chart.label.savings': 'Накопленная экономия (USD)',
@@ -4649,6 +4665,7 @@ const T = {
     'roi.brow.years.word': '年',
     'roi.method': '方法论：Díaz Familia (2026) R²=0.89 · 推断数据：Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ 请选择有效模型',
+    'roi.toast.nosavings': '⚠️ 高效模型每次查询的能耗并不低于当前模型：没有可计算的节省量',
     'roi.equiv.template': '🌿 节省 <strong>{co2} 吨 CO₂/年</strong> ≡ 🌳 相当于种植 <strong>{trees} 棵树</strong> · ✈️ 避免 <strong>{flights} 次跨大西洋航班</strong>。',
     'roi.chart.label.training': '训练排放 (t CO₂)',
     'roi.chart.label.savings': '累计节省 (USD)',
@@ -4887,6 +4904,7 @@ const T = {
     'roi.brow.years.word': '年',
     'roi.method': '手法: Díaz Familia (2026) R²=0.89 · 推論データ: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ 有効なモデルを選択してください',
+    'roi.toast.nosavings': '⚠️ 効率的モデルのクエリあたりの消費エネルギーは現行モデルより小さくありません。計算できる削減量がありません',
     'roi.equiv.template': '🌿 <strong>年間{co2}トンCO₂</strong>の節約 ≡ 🌳 <strong>{trees}本の木</strong>の植樹 · ✈️ <strong>{flights}回の大西洋横断便</strong>の回避に相当。',
     'roi.chart.label.training': 'トレーニング排出量 (t CO₂)',
     'roi.chart.label.savings': '累積節約額 (USD)',
@@ -5125,6 +5143,7 @@ const T = {
     'roi.brow.years.word': '년',
     'roi.method': '방법론: Díaz Familia (2026) R²=0.89 · 추론 데이터: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ 유효한 모델을 선택하세요',
+    'roi.toast.nosavings': '⚠️ 효율 모델이 현재 모델보다 쿼리당 에너지를 덜 쓰지 않습니다. 계산할 절감량이 없습니다',
     'roi.equiv.template': '🌿 <strong>연간 {co2}톤 CO₂</strong> 절감 ≡ 🌳 나무 <strong>{trees}그루</strong> 식재 · ✈️ 대서양 횡단 항공편 <strong>{flights}회</strong> 회피와 동일.',
     'roi.chart.label.training': '학습 배출량 (t CO₂)',
     'roi.chart.label.savings': '누적 절감액 (USD)',
@@ -5363,6 +5382,7 @@ const T = {
     'roi.brow.years.word': 'سنوات',
     'roi.method': 'المنهجية: Díaz Familia (2026) R²=0.89 · بيانات الاستنتاج: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ اختر نماذج صالحة',
+    'roi.toast.nosavings': '⚠️ النموذج الكفء لا يستهلك طاقة أقل لكل استعلام من النموذج الحالي: لا توجد وفورات لحسابها',
     'roi.equiv.template': '🌿 توفير <strong>{co2} طن CO₂/سنة</strong> ≡ 🌳 زراعة <strong>{trees} شجرة</strong> · ✈️ تجنّب <strong>{flights} رحلة</strong> عبر الأطلسي.',
     'roi.chart.label.training': 'انبعاثات التدريب (t CO₂)',
     'roi.chart.label.savings': 'الوفورات التراكمية (USD)',
@@ -5601,6 +5621,7 @@ const T = {
     'roi.brow.years.word': 'שנים',
     'roi.method': 'מתודולוגיה: Díaz Familia (2026) R²=0.89 · נתוני הסקה: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ בחר מודלים תקינים',
+    'roi.toast.nosavings': '⚠️ המודל היעיל אינו צורך פחות אנרגיה לשאילתה מהמודל הנוכחי: אין חיסכון לחישוב',
     'roi.equiv.template': '🌿 חיסכון של <strong>{co2} טון CO₂/שנה</strong> ≡ 🌳 שתילת <strong>{trees} עצים</strong> · ✈️ הימנעות מ<strong>{flights} טיסות</strong> חוצות אטלנטיק.',
     'roi.chart.label.training': 'פליטות אימון (t CO₂)',
     'roi.chart.label.savings': 'חיסכון מצטבר (USD)',
@@ -5839,6 +5860,7 @@ const T = {
     'roi.brow.years.word': 'yıl',
     'roi.method': 'Metodoloji: Díaz Familia (2026) R²=0.89 · Çıkarım verileri: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ Geçerli modeller seçin',
+    'roi.toast.nosavings': '⚠️ Verimli model, mevcut modelden sorgu başına daha az enerji tüketmiyor: hesaplanacak tasarruf yok',
     'roi.equiv.template': '🌿 <strong>Yılda {co2} ton CO₂</strong> tasarrufu ≡ 🌳 <strong>{trees} ağaç</strong> dikmeye · ✈️ <strong>{flights} transatlantik uçuştan</strong> kaçınmaya eşdeğer.',
     'roi.chart.label.training': 'Eğitim emisyonları (t CO₂)',
     'roi.chart.label.savings': 'Birikimli tasarruf (USD)',
@@ -6080,6 +6102,7 @@ const T = {
     'roi.brow.years.word': 'Jahre',
     'roi.method': 'Methodik: Díaz Familia (2026) R²=0,89 · Inferenzdaten: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ Wähle gültige Modelle aus',
+    'roi.toast.nosavings': '⚠️ Das effiziente Modell verbraucht pro Anfrage nicht weniger Energie als das aktuelle: Es gibt keine Einsparung zu berechnen',
     'roi.equiv.template': '🌿 Eine Einsparung von <strong>{co2} t CO₂/Jahr</strong> ≡ 🌳 dem Pflanzen von <strong>{trees} Bäumen</strong> · ✈️ dem Vermeiden von <strong>{flights} Transatlantikflügen</strong>.',
     'roi.chart.label.training': 'Trainingsemissionen (t CO₂)',
     'roi.chart.label.savings': 'Kumulierte Einsparungen (USD)',
@@ -6346,6 +6369,7 @@ const T = {
     'roi.brow.years.word': 'anni',
     'roi.method': 'Metodologia: Díaz Familia (2026) R²=0,89 · Dati di inferenza: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ Seleziona modelli validi',
+    'roi.toast.nosavings': '⚠️ Il modello efficiente non consuma meno energia per richiesta di quello attuale: non c’è risparmio da calcolare',
     'roi.equiv.template': '🌿 Risparmiare <strong>{co2} t CO₂/anno</strong> ≡ 🌳 piantare <strong>{trees} alberi</strong> · ✈️ evitare <strong>{flights} voli transatlantici</strong>.',
     'roi.chart.label.training': 'Emissioni di addestramento (t CO₂)',
     'roi.chart.label.savings': 'Risparmio cumulativo (USD)',
@@ -6612,6 +6636,7 @@ const T = {
     'roi.brow.years.word': 'tahun',
     'roi.method': 'Metodologi: Díaz Familia (2026) R²=0,89 · Data inferensi: Jegham et al. arXiv:2505.09598 (2025)',
     'roi.toast.invalidmodels': '⚠️ Pilih model yang valid',
+    'roi.toast.nosavings': '⚠️ Model efisien tidak memakai energi per kueri lebih sedikit daripada model saat ini: tidak ada penghematan untuk dihitung',
     'roi.equiv.template': '🌿 Menghemat <strong>{co2} ton CO₂/tahun</strong> ≡ 🌳 menanam <strong>{trees} pohon</strong> · ✈️ menghindari <strong>{flights} penerbangan transatlantik</strong>.',
     'roi.chart.label.training': 'Emisi pelatihan (t CO₂)',
     'roi.chart.label.savings': 'Penghematan kumulatif (USD)',
@@ -6837,6 +6862,7 @@ function applyLang(code){
 
   // Botón idioma
   document.getElementById('langCurrentLabel').textContent = L.name;
+  { const _lb=document.getElementById('langBtn'); if(_lb){ if(!_lb.dataset.lbl) _lb.dataset.lbl=_lb.getAttribute('aria-label')||'Idioma'; _lb.setAttribute('aria-label', _lb.dataset.lbl+': '+L.name); } }
   document.querySelectorAll('.lang-option').forEach(el => el.classList.toggle('active', el.dataset.lang === code));
   document.getElementById('langDropdown').classList.remove('open');
 
