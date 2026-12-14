@@ -1,7 +1,7 @@
 /* Service Worker — Calculadora de Huella de Carbono de IA (Díaz Familia, 2026)
    Estrategia: network-first para la app (siempre la versión más nueva, con respaldo offline),
    stale-while-revalidate para CDN/fuentes. No cachea ipapi.co ni ElectricityMaps (datos personales / token). */
-const VERSION = 'v1.3.1';
+const VERSION = 'v1.3.6';
 const CACHE = 'ai-carbon-' + VERSION;
 const CORE = ['./', './index.html', './manifest.json', './assets/favicon.svg', './assets/favicon.png'];
 const CDN_HOSTS = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];

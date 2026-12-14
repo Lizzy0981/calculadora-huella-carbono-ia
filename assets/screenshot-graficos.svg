@@ -269,6 +269,6 @@
   <!-- Bottom bar -->
   <rect x="0" y="600" width="1200" height="30" fill="#030a06"/>
   <rect x="0" y="600" width="1200" height="1" fill="#00e87a" opacity="0.07"/>
-  <text x="40" y="620" font-family="monospace" font-size="9" fill="#7db896" opacity="0.5">© 2026 Elizabeth Díaz Familia · Metodología: Díaz Familia (2026) · CC BY 4.0</text>
+  <text x="40" y="620" font-family="monospace" font-size="9" fill="#7db896" opacity="0.5">© 2026 Elizabeth Díaz Familia · Metodología: Díaz Familia (2026) · CC BY-NC 4.0</text>
   <text x="900" y="620" font-family="monospace" font-size="9" fill="#7db896" opacity="0.5">lizzy0981.github.io/calculadora-huella-carbono-ia</text>
 </svg>

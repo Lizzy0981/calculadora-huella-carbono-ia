@@ -8,7 +8,7 @@
 [![Models](https://img.shields.io/badge/Modelos_IA-65%2B-orange?style=for-the-badge&logo=openai)](https://github.com/Lizzy0981/calculadora-huella-carbono-ia)
 [![Languages](https://img.shields.io/badge/Idiomas-14-success?style=for-the-badge&logo=google-translate)](https://github.com/Lizzy0981/calculadora-huella-carbono-ia)
 [![Tabs](https://img.shields.io/badge/Módulos-5_Pestañas-cyan?style=for-the-badge&logo=databricks)](https://lizzy0981.github.io/calculadora-huella-carbono-ia/)
-[![License](https://img.shields.io/badge/Licencia-CC_BY_4.0-yellow?style=for-the-badge&logo=creativecommons)](LICENSE)
+[![License](https://img.shields.io/badge/Licencia-CC_BY--NC_4.0-yellow?style=for-the-badge&logo=creativecommons)](LICENSE)
 
 Herramienta científica interactiva para calcular y analizar el **impacto ambiental completo** de modelos de inteligencia artificial en **5 módulos especializados**: entrenamiento, inferencia, ROI verde, dashboard de tendencias y planificador carbon-aware — cubriendo 5 dimensiones: carbono, energía, agua, residuos electrónicos y minerales críticos.
 
@@ -60,7 +60,7 @@ Basada en la metodología científica original **Díaz Familia (2026)** con corr
 - 🔄 **Navegación instantánea** — cambio de pestaña sin recargar, scroll automático al inicio
 
 ### ⚡ **Calculadora de Inferencia — Datos Científicos Reales**
-- 🔬 **Base de datos verificada** con mediciones reales de Jegham et al. (arXiv:2505.09598, 2025)
+- 🔬 **Mediciones de LLMs verificadas** contra la Tabla 4 de Jegham et al. (arXiv:2505.09598, 2025); los modelos sin medición publicada se marcan como «Estimación aproximada»
 - 💬 **4 tipos de consulta** — Texto corto, Texto largo, Imagen, Video
 - 📊 **6 métricas simultáneas** — gCO₂/consulta, Wh/consulta, ml agua, día, mes y año
 - 📉 **Barra de escala comparativa** vs Google Search (0.3 Wh de referencia)
@@ -150,12 +150,21 @@ Agua (L)  = Energía (kWh) × 1.8 L/kWh    [Li et al. UC Riverside, 2023]
 CO₂_consulta (g) = Energía (Wh) × Factor_Carbono (kg CO₂/kWh)
 Agua_consulta    = Energía (Wh) × WUE (L/kWh)  [ml]
 
-Energía medida por tipo (Wh/consulta):
-  GPT-4o texto corto:    0.42 Wh  [verificado Jegham et al. 2025]
-  LLaMA 3.1 8B texto:    0.032 Wh [verificado Jegham et al. 2025]
-  LLaMA 3.1 405B texto:  1.86 Wh  [verificado Jegham et al. 2025]
-  Stable Diffusion XL:   0.63 Wh  [verificado Jegham et al. 2025]
-  Video 5 segundos:      944 Wh   [MIT Technology Review, 2025 — estimación de un modelo de video abierto]
+Energía medida por consulta (Wh) — Jegham et al. 2025, Tabla 4 (corta = 100 tokens de entrada / 300 de salida; larga = 10k / 1.5k):
+  GPT-4o            corta 0.42   larga 2.88
+  GPT-4             corta 1.80   (el paper no evaluó prompts largos)
+  GPT-4o mini       corta 0.58   larga 3.10
+  o1                corta 2.27   larga 6.18
+  Claude 3.5 Sonnet corta 0.97   larga 7.77
+  Claude 3.5 Haiku  corta 0.98   larga 8.01
+  LLaMA 3 8B        corta 0.108  (sin prompt largo)
+  LLaMA 3 70B       corta 0.86   (sin prompt largo)
+  LLaMA 3.1 405B    corta 2.23   larga 25.20
+  DeepSeek-R1 / V3  corta 2.35 / 0.74   larga 7.41 / 3.70   (alojados en Azure; en el host de DeepSeek: 19.25 / 2.78 Wh)
+
+Referencias de otras fuentes (MIT Technology Review, 2025 — modelos abiertos, no los comerciales de la tabla):
+  Imagen (Stable Diffusion 3 Medium): 0.63 Wh   |   Video de 5 s (modelo abierto): 944 Wh
+Sin medición publicada (valores aproximados, no citar como datos): Claude 3 Opus, Gemini, Mistral 7B
   Google Search:         0.30 Wh  [referencia de comparación]
 ```
 
@@ -239,7 +248,7 @@ Ajuste Instruct = 1.15   (RLHF / instruction-tuned)
 ### ⚡ **Inferencia — Jegham et al. (arXiv:2505.09598, 2025)**
 ```
 💬 GPT-4o (texto corto):    0.42 Wh/consulta = 1.4× una búsqueda Google
-🖼️ Stable Diffusion XL:     0.63 Wh/imagen = 2.1× una búsqueda Google
+🖼️ Stable Diffusion 3 Medium (MIT Technology Review, 2025): 0.63 Wh/imagen = 2.1× una búsqueda Google
 🎬 Video 5 segundos (modelo de video abierto · MIT Technology Review, 2025): 944 Wh = 3,147× una búsqueda Google
 🌍 700M consultas/día GPT:  Equivale a 35,000 hogares de EE.UU. / año
 💧 100 palabras de prompt:  ~519 ml de agua evaporada (1 botella)
@@ -339,7 +348,7 @@ Ajuste Instruct = 1.15   (RLHF / instruction-tuned)
 - ✅ `netlify.toml` con redirects y cache configurados
 - ✅ `.gitignore` con API keys y archivos temporales excluidos
 - ✅ `README.md` con todas las funcionalidades documentadas
-- ✅ `LICENSE` CC BY 4.0 con atribución correcta
+- ✅ `LICENSE` CC BY-NC 4.0 con atribución correcta
 - ✅ Sin API keys hardcodeadas en el código fuente
 
 ### ⚙️ **GitHub Pages — Auto Deploy en ~30s**
@@ -369,7 +378,7 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 📂 calculadora-huella-carbono-ia/
 ├── 📄 index.html                     # 🧮 App completa autocontenida (5 módulos)
 ├── 📄 README.md                      # 📖 Documentación completa
-├── 📄 LICENSE                        # ⚖️ CC BY 4.0
+├── 📄 LICENSE                        # ⚖️ CC BY-NC 4.0
 ├── 📄 .gitignore                     # 🚫 API keys y archivos temp excluidos
 ├── 📄 vercel.json                    # ▲ Config Vercel + headers seguridad
 ├── 📄 netlify.toml                   # 🟢 Config Netlify + redirects + cache
@@ -392,15 +401,19 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 
 ## 📊 Métricas de Performance
 
-### ⚡ **Lighthouse Score** *(valores históricos, pendientes de re-medición)*
+### ⚡ **Lighthouse Score** *(medido con Lighthouse en Chrome headless, v1.3.5)*
 ```
-🎯 Performance:      97/100   // Sin framework overhead
-♿ Accessibility:    95/100   // roles ARIA, etiquetas, skip-link y teclado añadidos en v1.3.2; auditoría formal pendiente
-🔍 SEO:              93/100   // Meta tags optimizados
-💡 Best Practices:   98/100   // HTML5 semántico moderno
-📱 PWA:              91/100   // Service Worker + manifest PWA
-🌐 i18n:             100%     // 14 idiomas · 274/274 claves por idioma
+📱 Móvil con limitación simulada de red/CPU (la más exigente):
+🎯 Performance:      74/100   // FCP 4.4 s; el cuello de botella es Chart.js + fuentes de CDN
+♿ Accessibility:    100/100
+💡 Best Practices:   96/100   // único aviso: errores de consola por fuentes bloqueadas en el entorno de prueba
+🔍 SEO:              100/100
+
+🖥️ Sin limitación de red (red local):
+🎯 Performance:      100/100  // FCP 0.6 s · TBT 10 ms · CLS 0
+🌐 i18n:             100%     // 14 idiomas · 275/275 claves por idioma
 ```
+> Medición en un entorno aislado (localhost, sin acceso a Google Fonts). Los valores en un dispositivo real dependen de la red; se recomienda repetirla en producción desde DevTools → Lighthouse.
 
 ### 📈 **Métricas Técnicas**
 ```
@@ -450,6 +463,17 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 - ♿ Accesibilidad (v1.3.2): roles ARIA en pestañas con navegación por flechas, etiquetas accesibles en todos los campos (siguen al idioma), enlace «Saltar al contenido», foco visible, botón de idioma operable con teclado y avisos en regiones `aria-live`
 - 💰 ROI Verde: usa los Wh medidos por consulta de la pestaña Inferencia cuando ambos modelos los tienen (si no, aproximación desde el entrenamiento) y muestra qué método se usó; el % de reducción sigue el mismo método
 - 🎨 Contraste del texto atenuado subido a WCAG AA (≈5.5:1) y región `main` semántica
+
+### ✅ **Completado — v1.3.5 · Diciembre 2026** *(revisión funcional en Chrome)*
+- 📈 Tendencias: «Año» y «Empresa con menor CO₂ promedio» ahora exigen al menos 3 modelos, muestran el tamaño de muestra (n) y su etiqueta aclara que el promedio **no se ajusta por tamaño de modelo**
+- 🔑 ElectricityMaps: la clave se valida **antes** de guardarse (una clave rechazada con 401 ya no se almacena ni muestra «conectado»); sin red o con límite 429 se guarda y la app usa caché / IEA 2025. Probado con respuestas simuladas (éxito, 401, 429, sin red), no con una clave real; la clave solo se envía a api.electricitymap.org y el service worker no la cachea
+- ♿ Botón de idioma: su nombre accesible ahora incluye el idioma visible y el menú queda fuera del botón (axe y Lighthouse sin avisos)
+- 🐛 Entrenamiento: si se escribe a mano el nombre exacto de un modelo de la base (p. ej. «GPT-4») y se pulsa Calcular, ya se rellenan sus datos en vez de mostrar «completa todos los campos»
+- 🔬 Inferencia: valores contrastados con la Tabla 4 de Jegham et al. (2025). Se corrigieron GPT-4, LLaMA, Claude y DeepSeek (antes eran estimaciones por debajo de lo medido); se quitaron los datos de imagen y video atribuidos por error a GPT-4o/Sora (el paper solo cubre texto) y se citan como referencia de MIT Technology Review (2025)
+- 💰 ROI Verde: el ejemplo por defecto pasa a GPT-4 → Claude 3.5 Sonnet (ambos medidos); si el modelo «eficiente» no ahorra energía, se avisa en lugar de mostrar ahorros negativos
+- 📱 Móvil: el campo «Factor carbono» de Inferencia ya no desborda la pantalla de 375 px
+- ♿ Contraste (WCAG AA) en pestañas, notas metodológicas y etiquetas; el planificador ya no muestra resultados antiguos con 0 kWh
+- 🌍 Nuevo mensaje traducido (aviso sin ahorro) en los 14 idiomas — pendiente de revisión por hablantes nativos
 - 🏷️ DeepSeek-V3: la fuente de su dato de inferencia pasa a «estimación proporcional» (antes decía «verificado»)
 - 🌍 i18n: enlace «Saltar al contenido», mensaje de validación, nota del método de ROI y etiquetas accesibles traducidos a los 14 idiomas (272 claves por idioma; traducciones nuevas pendientes de revisión por hablantes nativos); `aria-expanded` del menú de idioma sincronizado al elegir un idioma o hacer clic fuera
 
@@ -499,7 +523,7 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 
 ## 📄 Licencia
 
-**CC BY 4.0** — Puedes usar, compartir y adaptar este trabajo siempre que cites la fuente:
+**CC BY-NC 4.0** — Puedes usar, compartir y adaptar este trabajo sin fines comerciales, siempre que cites la fuente:
 
 > Díaz Familia, E. (2026). *Calculadora de Huella de Carbono en Modelos de IA (v1.3.1)*.
 > Metodología Díaz Familia (2026) — Correlación R²=0.89. Datos de inferencia: Jegham et al. (2025).
