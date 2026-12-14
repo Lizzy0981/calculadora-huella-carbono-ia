@@ -8,7 +8,7 @@
 [![Models](https://img.shields.io/badge/Modelos_IA-65%2B-orange?style=for-the-badge&logo=openai)](https://github.com/Lizzy0981/calculadora-huella-carbono-ia)
 [![Languages](https://img.shields.io/badge/Idiomas-14-success?style=for-the-badge&logo=google-translate)](https://github.com/Lizzy0981/calculadora-huella-carbono-ia)
 [![Tabs](https://img.shields.io/badge/Módulos-5_Pestañas-cyan?style=for-the-badge&logo=databricks)](https://lizzy0981.github.io/calculadora-huella-carbono-ia/)
-[![License](https://img.shields.io/badge/Licencia-CC_BY_4.0-yellow?style=for-the-badge&logo=creativecommons)](LICENSE)
+[![License](https://img.shields.io/badge/Licencia-CC_BY--NC_4.0-yellow?style=for-the-badge&logo=creativecommons)](LICENSE)
 
 Herramienta científica interactiva para calcular y analizar el **impacto ambiental completo** de modelos de inteligencia artificial en **5 módulos especializados**: entrenamiento, inferencia, ROI verde, dashboard de tendencias y planificador carbon-aware — cubriendo 5 dimensiones: carbono, energía, agua, residuos electrónicos y minerales críticos.
 
@@ -339,7 +339,7 @@ Ajuste Instruct = 1.15   (RLHF / instruction-tuned)
 - ✅ `netlify.toml` con redirects y cache configurados
 - ✅ `.gitignore` con API keys y archivos temporales excluidos
 - ✅ `README.md` con todas las funcionalidades documentadas
-- ✅ `LICENSE` CC BY 4.0 con atribución correcta
+- ✅ `LICENSE` CC BY-NC 4.0 con atribución correcta
 - ✅ Sin API keys hardcodeadas en el código fuente
 
 ### ⚙️ **GitHub Pages — Auto Deploy en ~30s**
@@ -369,7 +369,7 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 📂 calculadora-huella-carbono-ia/
 ├── 📄 index.html                     # 🧮 App completa autocontenida (5 módulos)
 ├── 📄 README.md                      # 📖 Documentación completa
-├── 📄 LICENSE                        # ⚖️ CC BY 4.0
+├── 📄 LICENSE                        # ⚖️ CC BY-NC 4.0
 ├── 📄 .gitignore                     # 🚫 API keys y archivos temp excluidos
 ├── 📄 vercel.json                    # ▲ Config Vercel + headers seguridad
 ├── 📄 netlify.toml                   # 🟢 Config Netlify + redirects + cache
@@ -499,7 +499,7 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 
 ## 📄 Licencia
 
-**CC BY 4.0** — Puedes usar, compartir y adaptar este trabajo siempre que cites la fuente:
+**CC BY-NC 4.0** — Puedes usar, compartir y adaptar este trabajo sin fines comerciales, siempre que cites la fuente:
 
 > Díaz Familia, E. (2026). *Calculadora de Huella de Carbono en Modelos de IA (v1.3.1)*.
 > Metodología Díaz Familia (2026) — Correlación R²=0.89. Datos de inferencia: Jegham et al. (2025).
