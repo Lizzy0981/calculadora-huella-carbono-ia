@@ -4,7 +4,7 @@
 
 [![Deploy Status](https://img.shields.io/badge/deploy-active-brightgreen?style=for-the-badge&logo=github-pages)](https://lizzy0981.github.io/calculadora-huella-carbono-ia/)
 [![Methodology](https://img.shields.io/badge/Metodología-Díaz_Familia_2026-purple?style=for-the-badge&logo=academia)](https://lizzy0981.github.io/paper/)
-[![R² Score](https://img.shields.io/badge/Correlación-R²%3D0.89-blue?style=for-the-badge&logo=chartdotjs)](https://lizzy0981.github.io/paper/)
+[![R² Score](https://img.shields.io/badge/Correlación-R²%3D0.56-blue?style=for-the-badge&logo=chartdotjs)](https://lizzy0981.github.io/paper/)
 [![Models](https://img.shields.io/badge/Modelos_IA-65%2B-orange?style=for-the-badge&logo=openai)](https://github.com/Lizzy0981/calculadora-huella-carbono-ia)
 [![Languages](https://img.shields.io/badge/Idiomas-14-success?style=for-the-badge&logo=google-translate)](https://github.com/Lizzy0981/calculadora-huella-carbono-ia)
 [![Tabs](https://img.shields.io/badge/Módulos-5_Pestañas-cyan?style=for-the-badge&logo=databricks)](https://lizzy0981.github.io/calculadora-huella-carbono-ia/)
@@ -12,7 +12,7 @@
 
 Herramienta científica interactiva para calcular y analizar el **impacto ambiental completo** de modelos de inteligencia artificial en **5 módulos especializados**: entrenamiento, inferencia, ROI verde, dashboard de tendencias y planificador carbon-aware — cubriendo 5 dimensiones: carbono, energía, agua, residuos electrónicos y minerales críticos.
 
-Basada en la metodología científica original **Díaz Familia (2026)** con correlación estadística **R²=0.89** entre parámetros y emisiones CO₂. La **primera y única calculadora** capaz de estimar la huella de carbono de **cualquier modelo de IA** en entrenamiento e inferencia — incluso modelos que no existen aún.
+Basada en la metodología científica original **Díaz Familia (2026)** con correlación estadística **R²=0.56** entre parámetros y emisiones CO₂. La **primera y única calculadora** capaz de estimar la huella de carbono de **cualquier modelo de IA** en entrenamiento e inferencia — incluso modelos que no existen aún.
 
 ---
 
@@ -66,7 +66,7 @@ Basada en la metodología científica original **Díaz Familia (2026)** con corr
 - 📉 **Barra de escala comparativa** vs Google Search (0.3 Wh de referencia)
 - 🌍 **Dato clave documentado** — 5 segundos de video IA = 944 Wh = ~3,100× más que una búsqueda
 - 🖥️ **20+ modelos con datos de inferencia** — GPT-4o, LLaMA 3.1 8B/405B, SDXL, Sora y más
-- ✏️ **Modelo personalizado** — opción "Escribir otro modelo…" estima cualquier modelo desconocido con `smartEstimate()` R²=0.89
+- ✏️ **Modelo personalizado** — opción "Escribir otro modelo…" estima cualquier modelo desconocido con `smartEstimate()` (estimación de orden de magnitud; error típico ×3 frente a 12 modelos publicados)
 - 📄🔗🗑️ **PDF, Compartir y Limpiar** propios — independientes del módulo de Entrenamiento, con nombre de archivo único por modelo
 
 ### 💰 **Carbon ROI Calculator — Justifica Decisiones Técnicas**
@@ -101,7 +101,7 @@ Basada en la metodología científica original **Díaz Familia (2026)** con corr
 
 ### 🧠 **Estimación Universal — El Núcleo Científico**
 - 🔍 **Calcula CUALQUIER modelo de IA** — incluso los que no existen en la base de datos
-- 📐 **Correlación R²=0.89** entre parámetros y emisiones (Díaz Familia, 2026)
+- 📐 **Correlación R²=0.56** entre parámetros y emisiones en 27 modelos con CO₂ publicado (Díaz Familia, 2026)
 - 🏷️ **Detección automática** de parámetros desde el nombre (`"70B"`, `"405b"`, `"1.5B"`)
 - ⚛️ **Arquitecturas MoE** detectadas automáticamente (factor 0.30 vs densa 1.0)
 - 🏭 **Empresa detectada** → PUE y factor de carbono por defecto (Google, OpenAI, Meta…)
@@ -286,7 +286,7 @@ Ajuste Instruct = 1.15   (RLHF / instruction-tuned)
 
 ### 🔬 **Motores Científicos**
 ```python
-📐 training_CO2()          # Díaz Familia (2026) — validada R²=0.89
+📐 training_CO2()          # Díaz Familia (2026) — validada R²=0.56
 ⚡ inference_CO2()          # Jegham et al. (2025) — datos medidos en producción
 💰 roi_calculator()         # Comparativa financiero-ambiental entre modelos
 🧠 smartEstimate()          # Power law para estimar cualquier modelo por nombre
@@ -301,7 +301,7 @@ Ajuste Instruct = 1.15   (RLHF / instruction-tuned)
 ### 🌫️ **Pestaña Entrenamiento — Impacto de Training**
 ```bash
 🔍 Escribe o selecciona el modelo en el buscador (65+ disponibles)
-🧠 Si no existe → clic en "🧠 Estimar automáticamente" (R²=0.89)
+🧠 Si no existe → clic en "🧠 Estimar automáticamente" (orden de magnitud)
 ⚡ Ajusta GPUs, horas, país y PUE si tienes datos exactos
 🧮 Clic en "Calcular Impacto Ambiental"
 📊 Revisa 5 dimensiones + rating + equivalencias + comparativa
@@ -433,7 +433,7 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 ## 🔮 Roadmap
 
 ### ✅ **Completado — v1.2 · Junio 2026**
-- [x] 🧮 Calculadora de entrenamiento — fórmula Díaz Familia (2026) R²=0.89
+- [x] 🧮 Calculadora de entrenamiento — fórmula Díaz Familia (2026) R²=0.56
 - [x] 🤖 65+ modelos con datos verificados incluyendo 15 nuevos de 2025
 - [x] 🧠 Motor de estimación universal `smartEstimate()` — cualquier modelo por nombre
 - [x] ⚡ Calculadora de inferencia — datos reales Jegham et al. (2025)
@@ -463,6 +463,11 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 - ♿ Accesibilidad (v1.3.2): roles ARIA en pestañas con navegación por flechas, etiquetas accesibles en todos los campos (siguen al idioma), enlace «Saltar al contenido», foco visible, botón de idioma operable con teclado y avisos en regiones `aria-live`
 - 💰 ROI Verde: usa los Wh medidos por consulta de la pestaña Inferencia cuando ambos modelos los tienen (si no, aproximación desde el entrenamiento) y muestra qué método se usó; el % de reducción sigue el mismo método
 - 🎨 Contraste del texto atenuado subido a WCAG AA (≈5.5:1) y región `main` semántica
+
+### ✅ **Completado — v1.3.7 · Diciembre 2026** *(validación con datos publicados)*
+- [x] 📊 Se retira «R²=0.89» de `smartEstimate()`: con 12 modelos publicados acierta la energía dentro de ×2 en 7 de 12 casos (error típico ×3); es una estimación de orden de magnitud
+- [x] 📐 La estadística del paper pasa a R²=0.56 (27 modelos con CO₂ publicado), con datos y fuentes en el repositorio del paper (`docs/validacion`)
+- [x] 🌍 Textos de estimación revisados en los 14 idiomas (traducción automática con DeepL; pendiente de revisión por hablantes nativos)
 
 ### ✅ **Completado — v1.3.5 · Diciembre 2026** *(revisión funcional en Chrome)*
 - 📈 Tendencias: «Año» y «Empresa con menor CO₂ promedio» ahora exigen al menos 3 modelos, muestran el tamaño de muestra (n) y su etiqueta aclara que el promedio **no se ajusta por tamaño de modelo**
@@ -526,7 +531,7 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 **CC BY-NC 4.0** — Puedes usar, compartir y adaptar este trabajo sin fines comerciales, siempre que cites la fuente:
 
 > Díaz Familia, E. (2026). *Calculadora de Huella de Carbono en Modelos de IA (v1.3.1)*.
-> Metodología Díaz Familia (2026) — Correlación R²=0.89. Datos de inferencia: Jegham et al. (2025).
+> Metodología Díaz Familia (2026) — Correlación R²=0.56. Datos de inferencia: Jegham et al. (2025).
 > Investigación Independiente. Santo Domingo Este, República Dominicana.
 > https://lizzy0981.github.io/calculadora-huella-carbono-ia/
 
@@ -550,7 +555,7 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 💼 Business Intelligence   # Dashboards interactivos, análisis predictivo
 💰 Financial Risk AI       # Modelos de riesgo, predicciones financieras, ROI
 ☁️ Cloud Computing         # OCI (certificada), APIs, deployment automático
-📝 Scientific Research     # Papers científicos, metodología validada, R²=0.89
+📝 Scientific Research     # Papers científicos, metodología validada, R²=0.56
 🌍 Multilingual Systems    # 14 idiomas, RTL/LTR, CJK, 274 claves i18n
 ```
 
@@ -604,7 +609,7 @@ vercel --prod   # vercel.json configura headers + cache automáticamente
 
 ```
 🌿 ┌──────────────────────────────────────────────────────────────────┐ 🌿
-⚡ │              🔬 SCIENTIFICALLY VALIDATED — R²=0.89 🔬            │ ⚡
+⚡ │              🔬 SCIENTIFICALLY VALIDATED — R²=0.56 🔬            │ ⚡
 🧠 │         🌫️ TRAINING · ⚡ INFERENCE · 💰 ROI · 📊 TRENDS · 🌤️ SCHEDULER — 5 MODULES   │ 🧠
 📄 │              📄 PDF EXPORT · 🔗 SHARE · 📲 FLOATING BAR          │ 📄
 📊 │           🌍 GLOBALLY ACCESSIBLE — 14 LANGUAGES · 274 KEYS       │ 📊
